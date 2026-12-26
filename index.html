@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d19">
+<title>Fortnite News</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090d19;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:25px 20px;
+ background:linear-gradient(120deg,#172b62,#542c91);
+}
+.logo{font-size:27px;font-weight:900}
+.logo span{color:#65d9ff}
+header p{color:#d7dfff;margin-bottom:0}
+nav{
+ display:flex;gap:9px;padding:14px;
+ overflow-x:auto;background:#10182b;
+ position:sticky;top:0;z-index:2;
+}
+nav button{
+ border:0;border-radius:10px;padding:11px 15px;
+ background:#202b45;color:white;font-weight:bold;
+ white-space:nowrap;
+}
+nav button.active{background:#6750df}
+main{padding:18px;max-width:750px;margin:auto}
+h2{font-size:21px}
+.hero{
+ padding:25px;border-radius:18px;
+ background:linear-gradient(130deg,#263e8b,#7c36a8);
+ margin-bottom:24px;
+}
+.hero h2{font-size:26px;margin-top:5px}
+.tag{color:#9ee7ff;font-size:12px;font-weight:bold}
+.card{
+ background:#151e32;border:1px solid #293653;
+ border-radius:15px;padding:17px;margin:13px 0;
+}
+.card h3{margin:8px 0}
+.card p{color:#bdc8df;line-height:1.5}
+.date{color:#8d9cbd;font-size:12px}
+.label{
+ display:inline-block;padding:5px 9px;
+ border-radius:7px;background:#303c65;
+ color:#b9caff;font-size:11px;
+}
+section{display:none}
+section.active{display:block}
+footer{text-align:center;color:#8491ad;padding:30px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">FORTNITE <span>NEWS</span></div>
+ <p>Новости острова. Обновления. События.</p>
+</header>
+
+<nav>
+ <button class="active" onclick="showTab('news',this)">Новости</button>
+ <button onclick="showTab('updates',this)">Обновления</button>
+ <button onclick="showTab('skins',this)">Скины</button>
+ <button onclick="showTab('events',this)">События</button>
+ <button onclick="showTab('pass',this)">Боевой пропуск</button>
+</nav>
+
+<main>
+<section id="news" class="active">
+ <div class="hero">
+  <div class="tag">ТВОЙ ИГРОВОЙ ПОРТАЛ</div>
+  <h2>Добро пожаловать на остров!</h2>
+  <p>Всё самое интересное о Fortnite в одном месте.</p>
+ </div>
+ <h2>Последние новости</h2>
+
+ <div class="card">
+  <span class="label">НОВОСТИ</span>
+  <h3>Fortnite News открыт!</h3>
+  <p>Это первая версия нашего приложения. Скоро здесь появятся новые публикации о Fortnite.</p>
+  <div class="date">Демонстрационная публикация</div>
+ </div>
+
+ <div class="card">
+  <span class="label">СООБЩЕСТВО</span>
+  <h3>Следи за новостями острова</h3>
+  <p>Здесь будут появляться новости, интересные события и важные объявления.</p>
+  <div class="date">Демонстрационная публикация</div>
+ </div>
+</section>
+
+<section id="updates">
+ <h2>Обновления игры</h2>
+ <div class="card">
+  <h3>Обновления Fortnite</h3>
+  <p>Здесь будут сведения о новых версиях, изменениях карты и исправлениях.</p>
+  <span class="label">РАЗДЕЛ В РАЗРАБОТКЕ</span>
+ </div>
+</section>
+
+<section id="skins">
+ <h2>Скины Fortnite</h2>
+ <div class="card">
+  <h3>Новые образы</h3>
+  <p>Новости о скинах, наборах и косметических предметах.</p>
+  <span class="label">РАЗДЕЛ В РАЗРАБОТКЕ</span>
+ </div>
+</section>
+
+<section id="events">
+ <h2>События Fortnite</h2>
+ <div class="card">
+  <h3>Игровые события</h3>
+  <p>Анонсы концертов, турниров и событий на острове.</p>
+  <span class="label">РАЗДЕЛ В РАЗРАБОТКЕ</span>
+ </div>
+</section>
+
+<section id="pass">
+ <h2>Боевой пропуск</h2>
+ <div class="card">
+  <h3>Всё о боевом пропуске</h3>
+  <p>Информация о наградах, персонажах и новых сезонах.</p>
+  <span class="label">РАЗДЕЛ В РАЗРАБОТКЕ</span>
+ </div>
+</section>
+</main>
+
+<footer>FORTNITE NEWS • Фанатский проект</footer>
+
+<script>
+function showTab(id,button){
+ document.querySelectorAll('main section').forEach(
+  s=>s.classList.remove('active')
+ );
+ document.querySelectorAll('nav button').forEach(
+  b=>b.classList.remove('active')
+ );
+ document.getElementById(id).classList.add('active');
+ button.classList.add('active');
+}
+</script>
+
+</body>
+</html>
